@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0F1B19" />
+  <title>Zaika | Thora Sa Zyada Lazeez</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Dancing+Script:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <link href="/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  <div class="topbar">
+    <span id="greeting"></span>
+    <span>·</span>
+    <span><i class="bi bi-stars"></i> Order direct, skip the app fees &amp; earn free food</span>
+    <span class="d-none d-md-inline">·</span>
+    <span class="d-none d-md-inline">Free delivery above Rs. 1,500</span>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-xl sticky-top zk-nav">
+    <div class="container">
+      <a class="navbar-brand zk-logo" href="#home"><img class="brand-img" src="images/logo.png" alt="Zaika" /></a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+        aria-label="Menu">
+        <i class="bi bi-list fs-1"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-auto gap-xl-2">
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#specials">Specials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#locations">Branches</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="zk-nav-actions d-flex align-items-center gap-3">
+          <span id="authLinks" class="d-flex align-items-center gap-3"></span>
+          <button class="btn zk-btn-line position-relative" data-bs-toggle="offcanvas" data-bs-target="#cart">
+            <i class="bi bi-bag-heart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <a href="#menu" class="btn zk-btn">Order online</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="home">
+    <!-- floating real photos (transparent PNGs in the images folder) -->
+    <img class="float-img e1" src="images/chilli.png.png" alt="" aria-hidden="true" />
+    <img class="float-img e2" src="images/lemon.png.png" alt="" aria-hidden="true" />
+    <img class="float-img e3" src="images/herbs.png.png" alt="" aria-hidden="true" />
+    <img class="float-img e4" src="images/garlic.png.png" alt="" aria-hidden="true" />
+
+    <div class="container text-center position-relative">
+      <p class="hero-kicker fade-up" style="--d:.1s">Your local desi kitchen</p>
+      <h1 class="hero-title fade-up" style="--d:.25s">Best Desi Food,<br />Delivered <em>Hot.</em></h1>
+      <p class="script fade-up" style="--d:.45s">Thora sa zyada lazeez</p>
+
+      <div class="hero-actions fade-up" style="--d:.6s">
+        <a href="#menu" class="btn zk-btn-cream btn-lg">View menu</a>
+        <a href="#locations" class="btn zk-btn-ghost btn-lg">Find a branch</a>
+      </div>
+
+      <!-- plates -->
+      <div class="hero-plates fade-up" style="--d:.8s">
+        <div class="hp hp-1"><img src="images/burger.jpg" alt="Burger" /></div>
+        <div class="hp hp-2"><img src="images/croissant.jpg" alt="Croissant" /></div>
+        <div class="hp hp-3"><img src="images/spagetti.jpg" alt="Spaghetti" /></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ FEATURED RAIL ============ -->
+  <section class="section pb-2" id="featured">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4 reveal">
+        <div>
+          <span class="eyebrow">Featured</span>
+          <h2 class="section-title mb-0">Crowd <em>favourites</em></h2>
+        </div>
+        <div class="rail-nav d-flex gap-2 align-items-center">
+          <a href="#menu" class="zk-link me-2 d-none d-sm-inline">View full menu</a>
+          <button class="rail-btn" id="railPrev" aria-label="Previous"><i class="bi bi-arrow-left"></i></button>
+          <button class="rail-btn" id="railNext" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div class="rail reveal" id="rail"></div>
+    </div>
+  </section>
+
+  <!-- ============ WELCOME ============ -->
+  <section class="section" id="story">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <span class="eyebrow">Welcome to Zaika</span>
+          <h2 class="section-title">Real desi flavour,<br /><em>a little prettier.</em></h2>
+          <p class="lead-p">We cook the food you grew up on, slow-simmered, freshly spiced and plated with care. Whether
+            it's a family dinner, a late-night craving or a lunch at your desk, every order leaves our kitchen like it's
+            going to our own table.</p>
+          <p class="lead-p">Fresh ingredients, honest prices and a rider who actually smiles. That's the whole secret.
+          </p>
+          <a href="#locations" class="btn zk-btn mt-2">Our branches <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="col-lg-6 reveal" style="--rd:.15s">
+          <div class="collage">
+            <div class="tile t1"><img src="images/burger.jpg" alt="Burger" /></div>
+            <div class="tile t2"><img src="images/croissant.jpg" alt="Croissant" /></div>
+            <div class="tile t3"><img src="images/spagetti.jpg" alt="Spaghetti" /></div>
+            <div class="stamp"><b>Since</b><strong>2024</strong><small>made with love</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="section menu-sec" id="menu">
+    <div class="container">
+      <div class="text-center mb-4 reveal">
+        <span class="eyebrow">Order online</span>
+        <h2 class="section-title">Pick your <em>craving</em></h2>
+      </div>
+
+      <div class="chips reveal" id="chips"></div>
+
+      <div id="menuMsg" class="text-center muted mb-3"></div>
+      <div class="row g-4" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIALS (alternating rows) ============ -->
+  <section class="section" id="specials">
+    <div class="container">
+
+      <div class="row align-items-center g-5 special reveal">
+        <div class="col-lg-6 order-lg-2">
+          <div class="blob-art b1"><img src="images/nashta.jpg" alt="Weekend nashta" /></div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="eyebrow">Weekends</span>
+          <h3>Nashta Saturdays &amp; Sundays</h3>
+          <p>Halwa puri, chana, lassi and fluffy paratha with chai, every Saturday and Sunday from 8 AM to 12 PM. The
+            slow, happy way to start your weekend.</p>
+          <a href="#menu" class="btn zk-btn-line-dark">See nashta menu</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-5 special reveal">
+        <div class="col-lg-6">
+          <div class="blob-art b2"><img src="images/lunch-platter.jpg" alt="Lunch deal" /></div>
+        </div>
+        <div class="col-lg-6">
+          <span class="eyebrow">Weekdays</span>
+          <h3>Lunch Deals, Monday to Friday</h3>
+          <p>A full meal with a drink at a friendly price, from 12 PM to 4 PM. Perfect for office breaks and campus
+            lunches.</p>
+          <a href="#menu" class="btn zk-btn-line-dark">Grab a deal</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-5 special reveal">
+        <div class="col-lg-6 order-lg-2">
+          <div class="blob-art b3"><img src="images/biryani-friday.jpg" alt="Friday dum biryani" /></div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="eyebrow">Every Friday</span>
+          <h3>Biryani Fridays</h3>
+          <p>Our big-pot dum biryani, sealed and slow-cooked, served until the pot is empty. Come early, it goes fast.
+          </p>
+          <a href="#menu" class="btn zk-btn-line-dark">Order biryani</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="experience">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal">
+          <span class="eyebrow light">More than just food</span>
+          <h2 class="section-title text-white">It's an <em>experience.</em></h2>
+          <p>Step in or order in, we blend comfort with a little upscale charm. Fresh juices, hand-pulled chai and
+            desserts made in-house, all at everyday prices.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-4 reveal">
+              <div class="xp-tile"><img src="images/tea.jpg" alt="Kashmiri chai" /><small>Kashmiri chai</small></div>
+            </div>
+            <div class="col-4 reveal" style="--rd:.12s">
+              <div class="xp-tile alt"><img src="images/lassi.jpg" alt="Mango lassi" /><small>Mango lassi</small></div>
+            </div>
+            <div class="col-4 reveal" style="--rd:.24s">
+              <div class="xp-tile"><img src="images/kheer.jpg" alt="Kheer" /><small>Kheer</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER DIRECT ============ -->
+  <section class="direct">
+    <div class="container text-center reveal">
+      <span class="eyebrow light">Order direct</span>
+      <h2>Order from our website.</h2>
+      <p>Save money on fees, get faster service and support your local kitchen.</p>
+      <a href="#menu" class="btn zk-btn-cream btn-lg">Order now</a>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow">Kind words</span>
+        <h2 class="section-title">Served with <em>smiles</em></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"The biryani arrived piping hot and the packaging was spotless. Honestly my go-to now."</p>
+            <div class="who"><span class="av a1">A</span>
+              <div><b>Ayesha K.</b><small>Regular customer</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--rd:.15s">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Easy to order, accurate tracking and a very polite rider. The kebabs were perfectly smoky."</p>
+            <div class="who"><span class="av a2">H</span>
+              <div><b>Hamza R.</b><small>Regular customer</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--rd:.3s">
+          <div class="review">
+            <div class="stars">★★★★☆</div>
+            <p>"Great variety and fair prices. The molten cake is dangerously good, please try it."</p>
+            <div class="who"><span class="av a3">S</span>
+              <div><b>Sana M.</b><small>Regular customer</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <h2 class="section-title script-title">Fresh &amp; Handcrafted Goodness</h2>
+        <p class="muted">Every plate, made to order.</p>
+      </div>
+      <div class="gallery">
+        <div class="g g1 reveal"><img src="images/chicken-biryani.jpg" alt="Biryani" /></div>
+        <div class="g g2 reveal"><img src="images/salad.jpg" alt="Fresh salad" /></div>
+        <div class="g g3 reveal"><img src="images/chicken-tikka.jpg" alt="Chicken tikka" /></div>
+        <div class="g g4 reveal"><img src="images/nann.jpg" alt="Naan" /></div>
+        <div class="g g5 reveal"><img src="images/kebab.jpg" alt="Seekh kebab" /></div>
+        <div class="g g6 reveal"><img src="images/choco-cake.jpg" alt="Choco cake" /></div>
+        <div class="g g7 reveal"><img src="images/dessert.jpg" alt="Mango dessert" /></div>
+        <div class="g g8 reveal"><img src="images/burger.jpg" alt="Burger" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURING ============ -->
+  <section class="featuring">
+    <div class="container">
+      <h6 class="text-center mb-4">Featuring</h6>
+      <div class="feat-row">
+        <div class="feat"><i class="bi bi-box2-heart"></i><span>Catering</span></div>
+        <div class="feat"><i class="bi bi-bicycle"></i><span>Delivery</span></div>
+        <div class="feat"><i class="bi bi-bag-check"></i><span>Takeout</span></div>
+        <div class="feat"><i class="bi bi-cup-hot"></i><span>Dine in</span></div>
+        <div class="feat"><i class="bi bi-calendar2-heart"></i><span>Reservations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="eyebrow">Good to know</span>
+        <h2 class="section-title">Frequently asked <em>questions</em></h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 reveal">
+          <div class="accordion zk-accordion" id="faqAcc">
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse"
+                  data-bs-target="#q1">What are you known for?</button></h2>
+              <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Our dum biryani, charcoal-grilled kebabs, slow-cooked nihari and wok-fired
+                  karahi. Plus fresh lassi and homemade desserts.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                  data-bs-target="#q2">Do you offer delivery or takeout?</button></h2>
+              <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Yes, both. You can also dine in or book a table for family gatherings.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                  data-bs-target="#q3">How can I pay?</button></h2>
+              <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Cash on delivery, debit or credit card, Easypaisa and JazzCash.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+                  data-bs-target="#q4">Do you cater for events?</button></h2>
+              <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Absolutely. We cater weddings, office lunches and birthdays. Message us at
+                  least 48 hours ahead.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRANCHES & TIMINGS ============ -->
+  <section class="section locations" id="locations">
+    <div class="container">
+      <div class="text-center mb-4 reveal">
+        <span class="eyebrow">Come hungry</span>
+        <h2 class="section-title">Our branches &amp; <em>timings</em></h2>
+      </div>
+
+      <ul class="nav nav-pills justify-content-center gap-2 mb-4 loc-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#loc1">Kamra</button>
+        </li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#loc2">Attock</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#loc3">Nowshera</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="loc1">
+          <div class="loc-card">
+            <h5><i class="bi bi-shop"></i> Zaika, Kamra</h5>
+            <ul class="hours">
+              <li><span>Mon – Thu</span><span>11:00 AM – 11:00 PM</span></li>
+              <li><span>Fri – Sat</span><span>11:00 AM – 12:30 AM</span></li>
+              <li><span>Sunday</span><span>12:00 PM – 11:00 PM</span></li>
+            </ul>
+            <a href="#menu" class="btn zk-btn w-100 mt-2">Order online</a>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="loc2">
+          <div class="loc-card">
+            <h5><i class="bi bi-shop"></i> Zaika, Attock</h5>
+            <ul class="hours">
+              <li><span>Mon – Thu</span><span>11:00 AM – 11:00 PM</span></li>
+              <li><span>Fri – Sat</span><span>11:00 AM – 12:30 AM</span></li>
+              <li><span>Sunday</span><span>12:00 PM – 11:00 PM</span></li>
+            </ul>
+            <a href="#menu" class="btn zk-btn w-100 mt-2">Order online</a>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="loc3">
+          <div class="loc-card">
+            <h5><i class="bi bi-shop"></i> Zaika, Nowshera</h5>
+            <ul class="hours">
+              <li><span>Mon – Thu</span><span>11:00 AM – 11:30 PM</span></li>
+              <li><span>Fri – Sat</span><span>11:00 AM – 1:00 AM</span></li>
+              <li><span>Sunday</span><span>12:00 PM – 11:30 PM</span></li>
+            </ul>
+            <a href="#menu" class="btn zk-btn w-100 mt-2">Order online</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="zk-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="socials">
+            <a href="mailto:your.email@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a href="https://instagram.com/rt_aesthetic?obrf=OXg5cDFrb296NWJx" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/rafia-rameen-88260a344/" target="_blank" rel="noopener"
+              aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://wa.me/923295636455" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Explore</h6>
+          <a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#specials">Specials</a><a
+            href="#locations">Branches</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Company</h6>
+          <a href="#">Catering</a><a href="#">We're hiring</a><a href="#">Fundraisers</a>
+        </div>
+        <div class="col-lg-4">
+          <h6>Get tasty updates</h6>
+          <form class="news" onsubmit="return false;">
+            <input type="email" placeholder="Your email" aria-label="email" />
+            <button class="btn zk-btn" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="copy">© 2026 Zaika. All rights reserved. · Privacy · Terms · Accessibility</div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="offcanvas offcanvas-end zk-cart" tabindex="-1" id="cart">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Your order</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="orderMsg" class="order-msg d-none" role="status"></div>
+      <div id="cartEmpty" class="text-center my-auto">
+        <div class="empty-emoji">🍽️</div>
+        <p class="mb-1 fw-bold">Your plate is empty</p>
+        <small>Add something delicious from the menu.</small>
+      </div>
+      <ul id="cartList" class="list-unstyled"></ul>
+      <div class="mt-auto cart-total d-none" id="cartTotalBox">
+        <p class="delivery-hint" id="deliveryHint"></p>
+        <div class="promo">
+          <input type="text" id="promoInput" placeholder="Promo code (try ZAIKA10)" aria-label="Promo code" />
+          <button type="button" id="promoBtn" class="btn zk-btn-line-dark btn-sm">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg" aria-live="polite"></p>
+        <div class="bill-row"><span>Subtotal</span><span id="billSubtotal">Rs. 0</span></div>
+        <div class="bill-row d-none" id="billDiscountRow"><span>Discount</span><span id="billDiscount">Rs. 0</span>
+        </div>
+        <div class="bill-row"><span>Delivery</span><span id="billDelivery">Rs. 0</span></div>
+        <div class="d-flex justify-content-between my-3 bill-total"><span>Total</span><b id="cartTotal">Rs. 0</b></div>
+        <label class="addr-label" for="cartAddress">Delivery address</label>
+        <input type="text" id="cartAddress" class="addr-input" placeholder="House no, street, area" />
+        <p class="login-note d-none" id="loginNote">Please <a href="/login">log in</a> or <a href="/register">sign up</a> to place your order.</p>
+        <button type="button" class="btn zk-btn w-100" id="checkoutBtn">Checkout <i
+            class="bi bi-arrow-right"></i></button>
+        <small class="visit-note">Dishes added this visit: <b id="visitCount">0</b></small>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

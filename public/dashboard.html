@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | Zaika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Dancing+Script:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="auth-body">
+  <nav class="navbar zk-nav">
+    <div class="container">
+      <a class="navbar-brand zk-logo" href="/"><img class="brand-img" src="/images/logo.png" alt="Zaika" /></a>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <a href="/" class="zk-link">Home</a>
+        <a href="/user/dashboard" class="zk-link">Dashboard</a>
+        <a href="/user/orders" class="zk-link">My Orders</a>
+        <a href="/user/dashboard#manage" class="zk-link">Manage Menu</a>
+        <a href="/logout" class="zk-link">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container page-wrap">
+    <!-- welcome banner -->
+    <section class="dash-hero">
+      <div>
+        <span class="eyebrow light" id="greet">Welcome back</span>
+        <h1>Hello, <em id="firstName">...</em>!</h1>
+        <p id="subline">Loading your account...</p>
+      </div>
+      <div class="dash-hero-btns">
+        <a href="/#menu" class="btn zk-btn">Order food</a>
+        <a href="/user/orders" class="btn zk-btn-ghost">Manage my orders</a>
+      </div>
+    </section>
+
+    <div id="msg" class="flash"></div>
+
+    <!-- stats -->
+    <section class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-bag-check"></i><b id="stTotal">0</b><span>Total orders</span></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-hourglass-split"></i><b id="stActive">0</b><span>In progress</span></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-check2-circle"></i><b id="stDone">0</b><span>Delivered</span></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-wallet2"></i><b id="stSpent">Rs. 0</b><span>Total spent</span></div></div>
+    </section>
+
+    <div class="row g-3">
+      <!-- recent orders -->
+      <div class="col-lg-8">
+        <div class="panel h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="mb-0">Recent orders</h2>
+            <a href="/user/orders" class="zk-link">See all</a>
+          </div>
+          <div class="table-scroll">
+            <table class="zk-table">
+              <thead><tr><th>ID</th><th>Item</th><th>Qty</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody id="recentRows"><tr><td colspan="5" class="empty-row">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- profile + quick links -->
+      <div class="col-lg-4">
+        <div class="panel">
+          <h2>My details</h2>
+          <ul class="profile-list">
+            <li><i class="bi bi-person"></i><span id="pName">-</span></li>
+            <li><i class="bi bi-envelope"></i><span id="pEmail">-</span></li>
+            <li><i class="bi bi-telephone"></i><span id="pPhone">-</span></li>
+            <li><i class="bi bi-shop"></i><span id="pBranch">-</span></li>
+            <li><i class="bi bi-geo-alt"></i><span id="pAddress">-</span></li>
+            <li><i class="bi bi-key"></i><span>User id from session: <b id="pId">-</b></span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Quick links</h2>
+          <div class="quick-links">
+            <a href="/user/orders"><i class="bi bi-receipt"></i> Place or edit an order</a>
+            <a href="#manage"><i class="bi bi-journal-richtext"></i> Manage menu items</a>
+            <a href="/#menu"><i class="bi bi-egg-fried"></i> Browse the menu</a>
+            <a href="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Lab 04: manage menu (CRUD on the menu_items table) ===== -->
+    <section id="manage" class="manage-section">
+      <div class="page-head"><span class="eyebrow">Admin</span><h1>Manage <em>menu</em></h1></div>
+    <div class="panel">
+      <h2 id="formTitle">Add menu item</h2>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <div class="form-grid">
+          <div><label for="name">Name</label><input type="text" id="name" required></div>
+          <div><label for="price">Price (Rs.)</label><input type="number" id="price" min="1" required></div>
+          <div><label for="category">Category</label><input type="text" id="category" placeholder="Desi, BBQ, Fast food, Sweet"></div>
+          <div><label for="description">Description</label><input type="text" id="description"></div>
+          <div><label for="image">Photo path</label><input type="text" id="image" placeholder="images/biryani.jpg"></div>
+          <div><label for="tag">Tag</label><input type="text" id="tag" placeholder="New, Spicy..."></div>
+          <div class="form-actions">
+            <button type="submit" class="btn zk-btn" id="saveBtn">Add</button>
+            <button type="button" class="btn-sm-zk grey" id="cancelBtn" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Menu items</h2>
+      <div class="table-scroll">
+      <table class="zk-table">
+        <thead><tr><th>ID</th><th></th><th>Name</th><th>Price</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    function setText(id, value, fallback) {
+      document.getElementById(id).textContent = value || fallback || '-';
+    }
+
+    // good morning / afternoon / evening
+    const hour = new Date().getHours();
+    document.getElementById('greet').textContent =
+      hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+    // 1) who is logged in  (GET /user/me)
+    async function loadProfile() {
+      const u = await api('/user/me');
+      setText('firstName', u.username);
+      setText('pName', u.fullName);
+      setText('pId', String(u.id));
+      setText('pEmail', u.email, 'No email saved');
+      setText('pPhone', u.phone, 'No phone saved');
+      setText('pBranch', u.branch ? u.branch + ' branch' : '', 'No branch chosen');
+      setText('pAddress', u.address, 'No address saved');
+    }
+
+    // 2) my orders  (GET /api/orders) -> stats + recent table
+    async function loadOrders() {
+      const orders = await api('/api/orders');
+      const counted = orders.filter(o => o.status !== 'Cancelled');
+      const active = orders.filter(o => o.status === 'Pending' || o.status === 'Preparing').length;
+      const done = orders.filter(o => o.status === 'Delivered').length;
+      const spent = counted.reduce((sum, o) => sum + Number(o.total), 0);
+
+      setText('stTotal', String(orders.length));
+      setText('stActive', String(active));
+      setText('stDone', String(done));
+      setText('stSpent', 'Rs. ' + spent.toLocaleString());
+
+      document.getElementById('subline').textContent = orders.length === 0
+        ? 'You have not placed an order yet. Hungry? Pick something from the menu.'
+        : active > 0
+          ? 'You have ' + active + ' order' + (active > 1 ? 's' : '') + ' in progress.'
+          : 'All your orders are delivered. Ready for another?';
+
+      document.getElementById('recentRows').innerHTML = orders.slice(0, 5).map(o => `
+        <tr>
+          <td>#${o.id}</td><td>${esc(o.item_name)}</td><td>${o.quantity}</td>
+          <td>Rs. ${Number(o.total).toLocaleString()}</td>
+          <td><span class="badge-status ${o.status}">${o.status}</span></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="empty-row">No orders yet</td></tr>';
+    }
+
+    let items = [];
+
+    // READ
+    async function load() {
+      items = await api('/api/menu');
+      document.getElementById('rows').innerHTML = items.map(i => `
+        <tr>
+          <td>${i.id}</td><td>${i.image ? `<img class="thumb" src="/${esc(i.image)}" alt="">` : ''}</td><td>${esc(i.name)}</td><td>Rs. ${i.price}</td>
+          <td>${esc(i.category)}</td><td>${esc(i.description)}</td>
+          <td>
+            <button class="btn-sm-zk" onclick="edit(${i.id})">Edit</button>
+            <button class="btn-sm-zk red" onclick="removeItem(${i.id})">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function resetForm() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('itemId').value = '';
+      document.getElementById('formTitle').textContent = 'Add menu item';
+      document.getElementById('saveBtn').textContent = 'Add';
+      document.getElementById('cancelBtn').style.display = 'none';
+    }
+
+    function edit(id) {
+      const i = items.find(x => x.id === id);
+      document.getElementById('itemId').value = i.id;
+      document.getElementById('name').value = i.name;
+      document.getElementById('price').value = i.price;
+      document.getElementById('category').value = i.category;
+      document.getElementById('description').value = i.description;
+      document.getElementById('image').value = i.image || '';
+      document.getElementById('tag').value = i.tag || '';
+      document.getElementById('formTitle').textContent = 'Edit menu item #' + i.id;
+      document.getElementById('saveBtn').textContent = 'Update';
+      document.getElementById('cancelBtn').style.display = 'inline-block';
+    }
+
+    // CREATE and UPDATE
+    document.getElementById('itemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('itemId').value;
+      const body = {
+        name: document.getElementById('name').value,
+        price: document.getElementById('price').value,
+        category: document.getElementById('category').value || 'Main',
+        image: document.getElementById('image').value,
+        tag: document.getElementById('tag').value,
+        description: document.getElementById('description').value
+      };
+      try {
+        if (id) {
+          await api('/api/menu/' + id, 'PUT', body);
+          showMsg('Menu item updated');
+        } else {
+          await api('/api/menu', 'POST', body);
+          showMsg('Menu item added');
+        }
+        resetForm();
+        load();
+      } catch (err) { showMsg(err.message, false); }
+    });
+
+    document.getElementById('cancelBtn').addEventListener('click', resetForm);
+
+    // DELETE
+    async function removeItem(id) {
+      if (!confirm('Delete this menu item?')) return;
+      try {
+        await api('/api/menu/' + id, 'DELETE');
+        showMsg('Menu item deleted');
+        load();
+      } catch (err) { showMsg(err.message, false); }
+    }
+
+    load();
+
+    loadProfile().then(loadOrders).catch(err => showMsg(err.message, false));
+  </script>
+</body>
+</html>

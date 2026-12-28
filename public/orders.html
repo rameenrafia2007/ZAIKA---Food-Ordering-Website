@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Orders | Zaika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Dancing+Script:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="auth-body">
+  <nav class="navbar zk-nav">
+    <div class="container">
+      <a class="navbar-brand zk-logo" href="/"><img class="brand-img" src="/images/logo.png" alt="Zaika" /></a>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <a href="/" class="zk-link">Home</a>
+        <a href="/user/dashboard" class="zk-link">Dashboard</a>
+        <a href="/user/orders" class="zk-link">My Orders</a>
+        <a href="/user/dashboard#manage" class="zk-link">Manage Menu</a>
+        <a href="/logout" class="zk-link">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container page-wrap">
+    <div class="page-head"><span class="eyebrow">Your account</span><h1>My <em>orders</em></h1></div>
+    <div id="msg" class="flash"></div>
+
+    <div class="panel">
+      <h2 id="formTitle">Place an order</h2>
+      <form id="orderForm">
+        <input type="hidden" id="orderId">
+        <div class="form-grid">
+          <div><label for="item">Dish</label><select id="item" required></select></div>
+          <div><label for="quantity">Quantity</label><input type="number" id="quantity" min="1" required></div>
+          <div><label for="address">Delivery address</label><input type="text" id="address" required></div>
+          <div id="statusBox"><label for="status">Status</label>
+            <select id="status"><option>Pending</option><option>Preparing</option><option>Delivered</option><option>Cancelled</option></select></div>
+          <div class="form-actions">
+            <button type="submit" class="btn zk-btn" id="saveBtn">Place order</button>
+            <button type="button" class="btn-sm-zk grey" id="cancelBtn" style="display:none">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Order history</h2>
+      <div class="table-scroll">
+      <table class="zk-table">
+        <thead><tr><th>ID</th><th>Item</th><th>Qty</th><th>Total</th><th>Address</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    let orders = [];
+
+    async function loadMenuOptions() {
+      const items = await api('/api/menu');
+      const select = document.getElementById('item');
+      select.innerHTML = items.map(i =>
+        `<option value="${i.id}">${esc(i.name)} - Rs. ${i.price}</option>`).join('');
+      const wanted = new URLSearchParams(location.search).get('item');
+      if (wanted) select.value = wanted;
+    }
+
+    // READ
+    async function load() {
+      orders = await api('/api/orders');
+      document.getElementById('rows').innerHTML = orders.map(o => `
+        <tr>
+          <td>${o.id}</td><td>${esc(o.item_name)}</td><td>${o.quantity}</td>
+          <td>Rs. ${o.total}</td><td>${esc(o.address)}</td><td><span class="badge-status ${o.status}">${o.status}</span></td>
+          <td>
+            <button class="btn-sm-zk" onclick="edit(${o.id})">Edit</button>
+            <button class="btn-sm-zk red" onclick="removeOrder(${o.id})">Delete</button>
+          </td>
+        </tr>`).join('') || '<tr><td colspan="7" class="empty-row">No orders yet</td></tr>';
+    }
+
+    function resetForm() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('orderId').value = '';
+      document.getElementById('item').disabled = false;
+      document.getElementById('statusBox').style.display = 'none';
+      document.getElementById('formTitle').textContent = 'Place an order';
+      document.getElementById('saveBtn').textContent = 'Place order';
+      document.getElementById('cancelBtn').style.display = 'none';
+    }
+
+    function edit(id) {
+      const o = orders.find(x => x.id === id);
+      document.getElementById('orderId').value = o.id;
+      document.getElementById('item').value = o.menu_item_id;
+      document.getElementById('item').disabled = true;
+      document.getElementById('quantity').value = o.quantity;
+      document.getElementById('address').value = o.address;
+      document.getElementById('status').value = o.status;
+      document.getElementById('statusBox').style.display = 'block';
+      document.getElementById('formTitle').textContent = 'Edit order #' + o.id;
+      document.getElementById('saveBtn').textContent = 'Update';
+      document.getElementById('cancelBtn').style.display = 'inline-block';
+    }
+
+    // CREATE and UPDATE
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('orderId').value;
+      const body = {
+        menu_item_id: document.getElementById('item').value,
+        quantity: document.getElementById('quantity').value,
+        address: document.getElementById('address').value
+      };
+      try {
+        if (id) {
+          body.status = document.getElementById('status').value;
+          await api('/api/orders/' + id, 'PUT', body);
+          showMsg('Order updated');
+        } else {
+          await api('/api/orders', 'POST', body);
+          showMsg('Order placed');
+        }
+        resetForm();
+        load();
+      } catch (err) { showMsg(err.message, false); }
+    });
+
+    document.getElementById('cancelBtn').addEventListener('click', resetForm);
+
+    // DELETE
+    async function removeOrder(id) {
+      if (!confirm('Delete this order?')) return;
+      try {
+        await api('/api/orders/' + id, 'DELETE');
+        showMsg('Order deleted');
+        load();
+      } catch (err) { showMsg(err.message, false); }
+    }
+
+    document.getElementById('statusBox').style.display = 'none';
+    loadMenuOptions().then(load).catch(err => showMsg(err.message, false));
+  </script>
+</body>
+</html>

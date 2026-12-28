@@ -1,0 +1,19 @@
+{
+  "name": "zaika",
+  "version": "1.0.0",
+  "description": "Zaika Online Food Ordering System - complete project (Web Assignments 1-2, Labs 2-4)",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test-api.js",
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "Maryam Yaseen, Rafia Rameen, Samrina Manahil",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1"
+  }
+}
